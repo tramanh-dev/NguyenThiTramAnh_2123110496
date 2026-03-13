@@ -1,0 +1,6 @@
+@NguyenThiTramAnh_2123110496_HostAddress = http://localhost:5115
+
+GET {{NguyenThiTramAnh_2123110496_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
