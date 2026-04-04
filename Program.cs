@@ -1,4 +1,7 @@
 
+using Microsoft.EntityFrameworkCore;
+using NguyenThiTramAnh_2123110496.Data;
+
 namespace NguyenThiTramAnh_2123110496
 {
     public class Program
@@ -7,8 +10,10 @@ namespace NguyenThiTramAnh_2123110496
         {
             var builder = WebApplication.CreateBuilder(args);
 
-            // Add services to the container.
+            var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
 
+            builder.Services.AddDbContext<AppDbContext>(options =>
+            options.UseSqlServer(connectionString));
             builder.Services.AddControllers();
             // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
             builder.Services.AddEndpointsApiExplorer();
